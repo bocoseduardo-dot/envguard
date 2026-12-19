@@ -1,0 +1,4 @@
+{
+  "ignore": ["test/fixtures/**"],
+  "ignoreVars": ["ENVGUARD_DEBUG"]
+}

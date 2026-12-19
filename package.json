@@ -1,0 +1,54 @@
+{
+  "name": "@bocoseduardo-dot/envguard",
+  "version": "0.1.0",
+  "description": "Audit .env files: drift against code, leaked secrets, CI-ready reports.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Eduardo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bocoseduardo-dot/envguard.git"
+  },
+  "homepage": "https://github.com/bocoseduardo-dot/envguard#readme",
+  "bugs": "https://github.com/bocoseduardo-dot/envguard/issues",
+  "keywords": [
+    "env",
+    "dotenv",
+    "secrets",
+    "secret-scanning",
+    "cli",
+    "sarif",
+    "pre-commit"
+  ],
+  "bin": {
+    "envguard": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=24.8.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "node src/cli.ts",
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "oxc-parser": "0.163.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "~7.1.2"
+  }
+}
